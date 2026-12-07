@@ -1,4 +1,4 @@
-# Genius loci – web moderátorky na cestách
+# Cestovní Pájka – web moderátorky na cestách
 
 Osobní web: pořad z cest, mapa, cesty, deník, fotodokumentace, vysílání, kontakt.
 
