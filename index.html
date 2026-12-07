@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Genius loci – hlas z cest</title>
+<meta name="description" content="Moderátorka a cestovatelka. Rozhlasový pořad z cest o místech, lidech a kultuře.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;700;800&display=swap&subset=latin-ext" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/css/jsvectormap.min.css">
+<style>
+/* VOICE  everyday-occasion: osobní web, klidný, s atmosférou cest
+   IDEA   rozhlasový záznam z terénu: zvuková vlna, která se mění v obzor míst
+   PICTURE ilustrovaný obzor (kopule Samarkandu, hory Kavkazu, moře) nad úrovňovými sloupky zvuku
+   COLOUR bílá, kobalt samarkandských kachlí, tyrkys, korálový akcent; noc = hluboký kobalt
+   TYPE   Instrument Serif (titulky) + Manrope (text)
+   LAYOUT hero: titulek a živá karta nahoře, scéna pod nimi na celou šířku; telefon: titulek, karta, scéna */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1130);--ink:light-dark(#111533,#eef0ff);--mut:light-dark(#4a5180,#a9b1dc);--cob:light-dark(#1c3cc2,#3557ea);--deep:light-dark(#122a91,#0d1a5e);--tur:light-dark(#0e8a85,#3cc8c0);--cor:light-dark(#df3f27,#ff6a4f);--soft:light-dark(#eef2ff,#121b47);--line:light-dark(#d4dbf5,#27316c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h2{font-size:clamp(34px,5vw,52px)}h3{font-size:28px}
+p{margin:0 0 1em;max-width:66ch}a{color:inherit}img,svg{max-width:100%}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mut)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 20px;border-radius:999px;border:2px solid currentColor;background:none;color:inherit;font:700 15px Manrope,sans-serif;text-decoration:none;cursor:pointer}
+.btn.fill{background:var(--cor);border-color:var(--cor);color:#fff}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--cor);outline-offset:2px}
+.note{font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--deep);color:#fff}
+.nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:10px max(5vw,16px);max-width:calc(1240px + 10vw);margin:0 auto}
+.brand{font:400 26px "Instrument Serif",serif;text-decoration:none;white-space:nowrap}
+.menu{display:flex;gap:4px 18px;flex-wrap:wrap;justify-content:flex-end}
+.menu a{text-decoration:none;font-size:15px;font-weight:500;opacity:.88;padding:6px 0}
+.menu a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:760px){.nav{flex-direction:column;align-items:flex-start;gap:4px}.menu{justify-content:flex-start;overflow-x:auto;flex-wrap:nowrap;width:100%;padding-bottom:4px}.menu a{flex:none}}
+</style>
+<header class="top">
+  <nav class="nav" aria-label="Hlavní">
+    <a class="brand" href="#uvod">Genius loci</a>
+    <div class="menu">
+      <a href="#porad">Pořad</a><a href="#mapa">Mapa</a><a href="#cesty">Cesty</a><a href="#denik">Deník</a><a href="#foto">Foto</a><a href="#vysilani">Vysílání</a><a href="#o-mne">O mně</a><a href="#kontakt">Kontakt</a>
+    </div>
+  </nav>
+</header>
+
+<style>
+.hero{background:var(--cob);color:#fff;padding-bottom:0}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.98}
+.hero h1 i{font-style:italic;opacity:.92}
+.hero .lede{color:#dfe5ff;font-size:clamp(17px,1.6vw,20px);margin-top:18px}
+.who{font-weight:700;font-size:15px;margin:0 0 14px;color:#c8d2ff}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.live{background:#fff;color:#111533;border-radius:18px;padding:22px;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+.live .tag{display:flex;align-items:center;gap:8px;font-weight:800;font-size:14px;color:var(--cor)}
+.dot{width:10px;height:10px;border-radius:50%;background:#df3f27;box-shadow:0 0 0 0 rgba(223,63,39,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 12px rgba(223,63,39,0)}100%{box-shadow:0 0 0 0 rgba(223,63,39,0)}}
+.live h3{font-size:36px;margin:8px 0 4px}
+.live dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:14px 0 16px;font-size:15px}
+.live dt{color:#4a5180}.live dd{margin:0;font-weight:700}
+.live .btn{border-color:#1c3cc2;color:#1c3cc2}
+.scene{display:block;width:100%;height:clamp(220px,30vw,360px);margin-top:clamp(24px,4vw,48px)}
+@media(max-width:820px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band hero" id="uvod">
+  <div class="in hgrid">
+    <div>
+      <p class="who">Jméno Příjmení · moderátorka a cestovatelka</p>
+      <h1>Hlas z cest, který vám <i>místo</i> opravdu ukáže</h1>
+      <p class="lede">Zkušenosti z Českého rozhlasu, panelových diskuzí a moderování akcí teď beru na cesty. Genius loci je pořad o tom, jak místo vnímat: přes lidi, zvuky, jídlo a každodenní zvyky.</p>
+      <div class="acts"><a class="btn fill" href="#porad">Nabídka pro rádia</a><a class="btn" href="#denik">Číst deník</a></div>
+    </div>
+    <aside class="live" aria-label="Kde právě jsem">
+      <div class="tag"><span class="dot"></span>Právě na cestě</div>
+      <h3 id="liveCity">Buchara</h3>
+      <div id="liveCountry" style="font-weight:700;color:#4a5180">Uzbekistán</div>
+      <dl>
+        <dt>Cesta</dt><dd id="liveTrip">Hedvábnou stezkou</dd>
+        <dt>Den</dt><dd id="liveDay">17 z 24</dd>
+        <dt>Další</dt><dd id="liveNext">Chiva</dd>
+      </dl>
+      <a class="btn" href="#mapa">Ukázat na mapě</a>
+    </aside>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustrovaný obzor: hory, kopule a moře nad zvukovou vlnou">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c3cc2" stop-opacity="0"/><stop offset="1" stop-color="#3b6cf0"/></linearGradient>
+      <linearGradient id="dome" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3cd0c6"/><stop offset="1" stop-color="#0e8a85"/></linearGradient>
+      <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d86ff"/><stop offset="1" stop-color="#1c3cc2"/></linearGradient>
+    </defs>
+    <rect width="1200" height="360" fill="url(#sky)"/>
+    <circle cx="905" cy="120" r="58" fill="#ff6a4f"/><circle cx="905" cy="120" r="58" fill="#fff" opacity=".12"/>
+    <path d="M0 250 L90 170 L150 205 L240 110 L320 190 L380 160 L470 240 L0 260Z" fill="#7d9bff" opacity=".55"/>
+    <path d="M240 110 L265 135 L250 132 L240 145 L228 130 L218 132Z" fill="#fff" opacity=".85"/>
+    <path d="M0 270 L120 210 L200 245 L300 195 L420 262 L0 280Z" fill="#4f74f2"/>
+    <path d="M300 195 L330 215 L305 222Z" fill="#fff" opacity=".18"/>
+    <g fill="#2445c9">
+      <rect x="520" y="150" width="16" height="120"/><rect x="516" y="144" width="24" height="10" rx="2"/>
+      <rect x="770" y="160" width="16" height="110"/><rect x="766" y="154" width="24" height="10" rx="2"/>
+      <rect x="560" y="200" width="190" height="70"/>
+      <rect x="610" y="170" width="90" height="60" fill="#2c50d6"/>
+    </g>
+    <path d="M610 172 Q655 92 700 172Z" fill="url(#dome)"/><path d="M655 98 Q690 130 700 172 L680 172 Q675 128 655 98Z" fill="#0b6f6b" opacity=".55"/>
+    <rect x="653" y="84" width="4" height="16" fill="#3cd0c6"/>
+    <rect x="636" y="214" width="38" height="56" rx="19" fill="#122a91"/>
+    <path d="M840 268 Q900 248 960 262 T1080 255 T1200 250 L1200 290 L840 290Z" fill="url(#sea)"/>
+    <path d="M1000 238 L1010 250 L1050 250 L1060 238Z" fill="#fff"/><path d="M1028 200 L1028 238 L1056 236Z" fill="#fff" opacity=".9"/><rect x="1027" y="198" width="2" height="42" fill="#fff"/>
+    <g id="bars"></g>
+  </svg>
+</section>
+
+<style>
+.porad{background:var(--bg)}
+.pg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,5vw,72px)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:26px 0}
+.pill{background:var(--soft);border-radius:14px;padding:16px}
+.pill b{display:block;font:400 26px "Instrument Serif",serif;color:var(--cob)}
+.pill span{font-size:14px;color:var(--mut)}
+.fmt{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.fmt li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.fmt .len{font:400 34px/1 "Instrument Serif",serif;color:var(--cor);white-space:nowrap}
+.fmt h3{font-size:24px;margin-bottom:4px}.fmt p{margin:0;color:var(--mut);font-size:15px}
+@media(max-width:860px){.pg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.pillars{grid-template-columns:minmax(0,1fr)}.fmt li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+<section class="band porad" id="porad">
+  <div class="in pg">
+    <div>
+      <h2>Pořad Genius loci</h2>
+      <p class="lede" style="margin-top:16px">Ne průvodce typu „co vidět“, ale rozhlasové vnímání místa. Každý díl stojí na setkání s lidmi, kteří tam žijí, a na zvucích, které se nedají vyfotit.</p>
+      <div class="pillars">
+        <div class="pill"><b>Místo</b><span>krajina, ulice, rytmus dne</span></div>
+        <div class="pill"><b>Lidé</b><span>rozhovory s místními</span></div>
+        <div class="pill"><b>Kultura</b><span>zvyky, jídlo, jazyk</span></div>
+      </div>
+      <p>Pořad nabízím rádiím jako hotový cyklus i jako jednotlivé vstupy přímo z cesty. Formát, délku i termíny přizpůsobím vysílacímu schématu stanice.</p>
+      <a class="btn fill" href="#kontakt">Domluvit spolupráci</a>
+    </div>
+    <ol class="fmt" aria-label="Formáty pořadu">
+      <li><span class="len">3–5 min</span><div><h3>Živý vstup z cesty</h3><p>Přihlášení do ranního nebo odpoledního proudu po telefonu či přes aplikaci pro reportéry. Aktuální postřeh, zvuk z ulice, krátký rozhovor.</p></div></li>
+      <li><span class="len">90 s</span><div><h3>Zvuková pohlednice</h3><p>Krátký sestříhaný obraz: trh, modlitba, déšť na střeše, hlas prodavače. Hodí se mezi písničky i na sociální sítě stanice.</p></div></li>
+      <li><span class="len">25 min</span><div><h3>Reportáž týdne</h3><p>Ucelený díl o jednom místě: tři až čtyři hlasy, atmosféra, kontext. Dodávám hotový, nebo jako podklady k dokončení ve studiu.</p></div></li>
+      <li><span class="len">6 × 30</span><div><h3>Podcastová série</h3><p>Celá cesta jako seriál po návratu, s doplňujícími rozhovory a deníkem na webu.</p></div></li>
+      <li><span class="len">doma</span><div><h3>Besedy a panely</h3><p>Mezi cestami moderuji panelové diskuze, akce a cestovatelské večery s ukázkami nahrávek.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.mapband{background:var(--soft)}
+.mg{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+#map{height:clamp(320px,46vw,520px);border-radius:16px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+#map .jvm-zoom-btn{background:var(--cob);width:28px;height:28px;line-height:26px;font-size:18px;border-radius:6px;padding:0}
+#map .jvm-zoom-btn.jvm-zoomout{top:46px}
+.jvm-tooltip{background:#111533;font:600 14px Manrope,sans-serif;border-radius:6px;padding:4px 8px}
+.legend{display:flex;flex-direction:column;gap:12px}
+.leg{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.leg h3{font-size:22px;display:flex;align-items:center;gap:10px}
+.sw{width:14px;height:14px;border-radius:50%;flex:none}
+.stops{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.stops button{min-height:36px;border:1px solid var(--line);background:none;color:inherit;border-radius:999px;padding:4px 12px;font:500 14px Manrope,sans-serif;cursor:pointer}
+.stops button:hover,.stops button.on{background:var(--cob);border-color:var(--cob);color:#fff}
+.info{background:var(--cob);color:#fff;border-radius:14px;padding:16px}
+.info b{font:400 26px "Instrument Serif",serif;display:block}
+.info p{margin:6px 0 0;font-size:15px;color:#e2e8ff}
+@media(max-width:900px){.mg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band mapband" id="mapa">
+  <div class="in">
+    <h2>Kde právě jsem</h2>
+    <p class="lede" style="margin-top:12px">Trasa každé cesty a zastávky, odkud vysílám. Červený bod je dnešní poloha.</p>
+    <div class="mg">
+      <div id="map" role="img" aria-label="Mapa světa s trasami cest"></div>
+      <div class="legend">
+        <div class="info" id="info"><b>Buchara</b><p>Tady jsem teď. Další vstup do vysílání plánuji z Chivy.</p></div>
+        <div id="legend"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:18px;margin-top:28px}
+.trip{border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.trip svg{display:block;width:100%;height:150px}
+.trip .b{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.st{align-self:flex-start;font-size:13px;font-weight:800;border-radius:999px;padding:3px 10px;background:var(--soft);color:var(--mut)}
+.st.now{background:var(--cor);color:#fff}.st.plan{background:var(--tur);color:#fff}
+.trip h3{font-size:30px}
+.trip .when{font-size:14px;color:var(--mut)}
+.trip p{font-size:15px;margin:0}
+.word{font-size:14px;background:var(--soft);border-radius:10px;padding:8px 12px}
+.word b{color:var(--cob)}
+.trip .btn{margin-top:auto;align-self:flex-start;min-height:40px;padding:6px 16px;font-size:14px}
+</style>
+<section class="band" id="cesty">
+  <div class="in">
+    <h2>Cesty</h2>
+    <p class="lede" style="margin-top:12px">Každá cesta má téma, trasu, deník a fotky. U každé si zapisuji jedno slovo z místního jazyka, které mi místo otevřelo.</p>
+    <div class="tg" id="trips"></div>
+    <p class="note" style="margin-top:16px">Cesty, zápisky a termíny na webu jsou ukázkové, přepíšete je ve skriptu na konci stránky.</p>
+  </div>
+</section>
+
+<style>
+.dband{background:var(--soft)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 8px}
+.filters button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:inherit;border-radius:999px;padding:6px 16px;font:600 14px Manrope,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.entries{list-style:none;margin:0;padding:0}
+.entry{display:grid;grid-template-columns:10em minmax(0,1fr);gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+.entry time{font:400 30px/1 "Instrument Serif",serif;color:var(--cob);white-space:nowrap}
+.entry .pl{display:block;font-size:14px;color:var(--mut);margin-top:6px}
+.entry h3{font-size:30px;margin-bottom:10px}
+.entry p{font-size:17px}
+.entry .snd{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.entry .snd svg{width:120px;height:24px;flex:none}
+@media(max-width:600px){.entry{grid-template-columns:minmax(0,1fr);gap:8px}}
+</style>
+<section class="band dband" id="denik">
+  <div class="in">
+    <h2>Deník cestovatelky</h2>
+    <div class="filters" id="dfil" role="group" aria-label="Filtr deníku podle cesty"></div>
+    <ol class="entries" id="entries"></ol>
+  </div>
+</section>
+
+<style>
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 14px;margin-top:22px}
+.ph{flex:0 0 min(78vw,360px);scroll-snap-align:start;margin:0;cursor:zoom-in;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit}
+.ph svg{display:block;width:100%;aspect-ratio:4/3;height:auto;border-radius:14px}
+.ph figcaption,.ph span.c{display:block;font-size:14px;margin-top:8px}
+.ph span.c b{display:block;font-size:16px}
+.gnav{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:12px}
+.gnav div{display:flex;gap:10px}
+.gnav button{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+dialog{border:0;border-radius:18px;padding:0;max-width:min(92vw,980px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(6,10,40,.82)}
+dialog svg{display:block;width:100%;height:auto}
+dialog .cap{padding:14px 18px;display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+</style>
+<section class="band" id="foto">
+  <div class="in">
+    <h2>Fotodokumentace</h2>
+    <div class="filters" id="gfil" role="group" aria-label="Filtr fotek podle cesty"></div>
+    <div class="gal" id="gal" tabindex="0" aria-label="Galerie, šipkami listujte"></div>
+    <div class="gnav"><span class="note">Ilustrace drží místo vašim fotkám; nahraďte je soubory ve složce s fotkami.</span><div><button id="gp" aria-label="Předchozí">←</button><button id="gn" aria-label="Další">→</button></div></div>
+  </div>
+  <dialog id="lb"><div id="lbimg"></div><div class="cap"><span id="lbcap"></span><button class="btn" id="lbx">Zavřít</button></div></dialog>
+</section>
+
+<style>
+.vband{background:var(--deep);color:#fff}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,72px)}
+.vband .lede{color:#cfd8ff}
+.cal{list-style:none;margin:0;padding:0;border-top:2px solid #fff}
+.cal li{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.22)}
+.cal .d{font:400 32px/1 "Instrument Serif",serif;white-space:nowrap}
+.cal .d small{display:block;font:500 13px Manrope,sans-serif;opacity:.8;margin-top:4px}
+.cal b{display:block;font-size:17px}.cal span{font-size:14px;color:#cfd8ff}
+.cal .k{font-size:13px;font-weight:800;background:rgba(255,255,255,.14);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tech{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:10px}
+.tech li{padding-left:22px;position:relative;color:#e2e8ff}
+.tech li::before{content:"";position:absolute;left:0;top:.6em;width:10px;height:10px;border-radius:50%;background:#3cc8c0}
+@media(max-width:860px){.vg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.cal li{grid-template-columns:4.5em minmax(0,1fr)}.cal .k{grid-column:2;justify-self:start}}
+</style>
+<section class="band vband" id="vysilani">
+  <div class="in vg">
+    <div>
+      <h2>Vysílání z cest</h2>
+      <p class="lede" style="margin-top:14px">Plán vstupů pro redakce. Časy přizpůsobím vysílání a časovému posunu, termíny si stanice může zarezervovat předem.</p>
+      <h3 style="margin-top:28px">Technické zázemí</h3>
+      <ul class="tech">
+        <li>vstup po telefonu i přes aplikaci pro reportéry v kvalitě do vysílání</li>
+        <li>vlastní záznamník a mikrofony, nahrávky ve formátu WAV</li>
+        <li>záložní připojení přes místní SIM i satelitní komunikátor</li>
+        <li>podklady k vstupu posílám redakci den předem</li>
+      </ul>
+    </div>
+    <div>
+      <ol class="cal" id="cal" aria-label="Plán vstupů"></ol>
+      <p class="note" style="color:#cfd8ff;margin-top:12px">Ukázkový plán; skutečné termíny doplníte po domluvě se stanicí.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.og{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.exp{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:14px}
+.exp li{border-left:4px solid var(--cob);padding:4px 0 4px 16px}
+.exp b{display:block;font:400 26px "Instrument Serif",serif}
+.exp span{color:var(--mut);font-size:15px}
+.kit{background:var(--soft);border-radius:18px;padding:22px}
+.kit textarea{width:100%;min-height:190px;font:16px/1.55 Manrope,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--bg);color:var(--ink);resize:vertical}
+.kit .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px}
+@media(max-width:860px){.og{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="o-mne">
+  <div class="in og">
+    <div>
+      <h2>O mně</h2>
+      <p class="lede" style="margin-top:14px">Za mikrofonem jsem doma. Naučila jsem se poslouchat lidi tak, aby měli chuť vyprávět, a vést rozhovor tak, aby mu rozuměl i posluchač za volantem.</p>
+      <ul class="exp">
+        <li><b>Český rozhlas</b><span>moderování vysílání, rozhovory, práce s živým vstupem a časem</span></li>
+        <li><b>Panelové diskuze</b><span>příprava otázek, vedení hostů s různými názory, udržení tempa i férovosti</span></li>
+        <li><b>Moderování akcí</b><span>konference, festivaly, společenské a firemní večery</span></li>
+        <li><b>Cestování</b><span>pomalé cesty, místní doprava, ubytování u lidí, zájem o jazyk a zvyky</span></li>
+      </ul>
+    </div>
+    <div class="kit">
+      <h3>Pro média</h3>
+      <p class="note" style="margin:6px 0 12px">Krátký medailonek k převzetí do programu nebo tiskové zprávy.</p>
+      <label for="bio" class="note">Medailonek</label>
+      <textarea id="bio">Jméno Příjmení je moderátorka se zkušenostmi z Českého rozhlasu, z vedení panelových diskuzí a z moderování kulturních a společenských akcí. V cyklu Genius loci se vydává na cesty a vysílá přímo z míst, o kterých vypráví: zajímá ji, jak místo vnímat přes jeho lidi, zvuky a každodenní kulturu.</textarea>
+      <div class="row"><button class="btn fill" id="copyBio">Kopírovat medailonek</button><span class="note" id="copyMsg" aria-live="polite"></span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.kband{background:var(--cob);color:#fff}
+.kg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px)}
+.kband .lede{color:#dfe5ff}
+.form{display:grid;gap:14px}
+.form label{font-weight:700;font-size:14px}
+.form input,.form select,.form textarea{width:100%;font:16px Manrope,sans-serif;padding:12px 14px;border-radius:10px;border:0;background:#fff;color:#111533;margin-top:6px}
+.form textarea{min-height:130px;resize:vertical}
+.out{background:#fff;color:#111533;border-radius:14px;padding:16px;display:none}
+.out.on{display:block}
+.out pre{white-space:pre-wrap;font:15px/1.5 Manrope,sans-serif;margin:8px 0 12px}
+.mail{font-weight:800;font-size:20px;overflow-wrap:anywhere}
+@media(max-width:860px){.kg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band kband" id="kontakt">
+  <div class="in kg">
+    <div>
+      <h2>Pojďme spolu vysílat</h2>
+      <p class="lede" style="margin-top:14px">Redakce, pořadatelé akcí i posluchači. Napište, co plánujete, nebo mi pošlete otázku, kterou mám položit lidem na místě. Nejzajímavější odpovědi zazní ve vysílání.</p>
+      <p style="margin-top:20px">E-mail</p>
+      <p class="mail">kontakt@geniusloci.cz</p>
+      <p class="note" style="color:#dfe5ff">Ukázková adresa, nahraďte svou.</p>
+    </div>
+    <form class="form" id="form">
+      <div><label for="fn">Jméno a organizace</label><input id="fn" required autocomplete="name"></div>
+      <div><label for="fe">E-mail</label><input id="fe" type="email" required autocomplete="email"></div>
+      <div><label for="ft">Téma</label><select id="ft"><option>Spolupráce na pořadu</option><option>Vstup do vysílání</option><option>Moderování akce nebo panelu</option><option>Otázka pro lidi na místě</option></select></div>
+      <div><label for="fm">Zpráva</label><textarea id="fm" required></textarea></div>
+      <button class="btn fill" type="submit" style="justify-self:start">Připravit zprávu</button>
+      <div class="out" id="out" aria-live="polite"><b>Zpráva je připravená.</b> Zkopírujte ji a pošlete na adresu vlevo.<pre id="outTxt"></pre><button class="btn" type="button" id="copyMsg2">Kopírovat zprávu</button></div>
+    </form>
+  </div>
+</section>
+
+<style>
+.foot{background:var(--deep);color:#cfd8ff;font-size:14px}
+.foot .in{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.foot b{font:400 24px "Instrument Serif",serif;color:#fff}
+</style>
+<footer class="band foot" style="padding-block:28px">
+  <div class="in"><b>Genius loci</b><span>Jméno Příjmení · moderátorka a cestovatelka · <a href="#uvod">Nahoru</a></span></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/js/jsvectormap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsvectormap@1.5.3/dist/maps/world.js"></script>
+<script>
+{
+/* ====== OBSAH WEBU: tady upravujte cesty, deník, fotky a vysílání ====== */
+const HOME={name:"Praha",c:[50.08,14.43]};
+const TRIPS=[
+ {id:"gruzie",title:"Gruzie",theme:"Pohostinnost jako obřad",when:"září 2025",status:"done",col:"#0e8a85",kind:"mount",
+  text:"Supra, přípitky a polyfonní zpěv. Jak se v zemi pod Kavkazem hostí cizinec a proč se u stolu mluví o mrtvých i o budoucnosti.",
+  word:["supra","slavnostní hostina s tamadou, který vede přípitky"],
+  stops:[{n:"Tbilisi",c:[41.72,44.79]},{n:"Kazbegi",c:[42.66,44.64]},{n:"Kutaisi",c:[42.27,42.70]}]},
+ {id:"portugalsko",title:"Portugalsko",theme:"Saudade a oceán",when:"duben 2026",status:"done",col:"#7d5cf0",kind:"sea",
+  text:"Fado v malých tavernách, rybáři v Peniche a stesk, pro který čeština nemá jedno slovo.",
+  word:["saudade","stesk po něčem, co možná nikdy nebylo"],
+  stops:[{n:"Lisabon",c:[38.72,-9.14]},{n:"Évora",c:[38.57,-7.91]},{n:"Porto",c:[41.15,-8.61]}]},
+ {id:"uzbekistan",title:"Uzbekistán",theme:"Hedvábnou stezkou",when:"20. 11. – 13. 12. 2026",status:"now",col:"#df3f27",kind:"dome",day:"17 z 24",
+  text:"Bazary, mistři keramiky a čajovny, kde se pořád obchoduje stejně jako před staletími. Vysílám živě z cesty.",
+  word:["rahmat","děkuji, s rukou na srdci"],
+  stops:[{n:"Taškent",c:[41.31,69.24]},{n:"Samarkand",c:[39.65,66.96]},{n:"Buchara",c:[39.77,64.42],now:true},{n:"Chiva",c:[41.38,60.36],next:true}]},
+ {id:"island",title:"Island",theme:"Ticho a živly",when:"březen 2027",status:"plan",col:"#1c3cc2",kind:"ice",
+  text:"Zimní tma, ságy čtené nahlas a lidé, kteří žijí vedle sopky. Hledám partnerskou stanici.",
+  word:["þetta reddast","nějak to dopadne"],
+  stops:[{n:"Reykjavík",c:[64.15,-21.94]},{n:"Vík",c:[63.42,-19.01]},{n:"Akureyri",c:[65.68,-18.09]}]}
+];
+const DIARY=[
+ {trip:"uzbekistan",date:"2026-12-06",place:"Buchara",title:"Čaj se nalévá třikrát",snd:"čajovna Lab-i Hauz, 2 min",
+  text:"Majitel čajovny u nádrže Lab-i Hauz mi ukázal, že první dva šálky se vracejí zpět do konvice. Až třetí je pro hosta. Kdo spěchá, nepochopí ani čaj, ani Bucharu. Do zítřejšího vstupu chci jeho hlas a cinkání porcelánu."},
+ {trip:"uzbekistan",date:"2026-12-03",place:"Samarkand",title:"Modrá, která se nedá nahrát",snd:"dílna keramiky, 4 min",
+  text:"Na Registánu stojím ráno sama se dvěma metaři. Kachle mají odstín, pro který nemám slovo. Keramik Rustam mi v dílně vysvětlil, že recept na glazuru se dědí z otce na syna a že každá generace přidá jednu barvu."},
+ {trip:"uzbekistan",date:"2026-11-24",place:"Taškent",title:"Metro jako palác",snd:"stanice Kosmonavtlar, 1 min",
+  text:"První den, první vstup do vysílání. Mluvila jsem ze stanice metra, kde lustry visí jako v divadle. Paní u turniketu se smála, že sem lidé chodí na rande."},
+ {trip:"portugalsko",date:"2026-04-18",place:"Lisabon",title:"Fado se neposlouchá, fado se poslouchá spolu",snd:"taverna v Alfamě, 3 min",
+  text:"V taverně pro dvacet lidí zhasnou a nikdo nesmí mluvit. Zpěvačka měla přes sedmdesát a o saudade řekla jen to, že ho člověk pozná, až když odjíždí."},
+ {trip:"gruzie",date:"2025-09-12",place:"Kazbegi",title:"Přípitek za ty, kdo tu nejsou",snd:"supra v Stepancmindě, 5 min",
+  text:"Tamada vedl večer přes dvacet přípitků. Třetí patřil zemřelým, čtvrtý dětem. Pochopila jsem, že supra je spíš rozhlasový pořad než večeře: má dramaturgii, moderátora i pauzy."}
+];
+const PHOTOS=[
+ {trip:"uzbekistan",place:"Samarkand",cap:"Registán v ranním světle",kind:"dome",pal:["#ffb38a","#1c3cc2","#0e8a85"]},
+ {trip:"uzbekistan",place:"Buchara",cap:"Čajovna u Lab-i Hauz",kind:"dome",pal:["#ffd9a8","#c0602a","#3cd0c6"]},
+ {trip:"uzbekistan",place:"Taškent",cap:"Bazar Chorsu",kind:"city",pal:["#ffe2b8","#b8452e","#1c3cc2"]},
+ {trip:"uzbekistan",place:"Chiva",cap:"Hradby Ičan Kaly",kind:"dome",pal:["#ffcf9c","#a8551b","#1aa3a3"]},
+ {trip:"portugalsko",place:"Lisabon",cap:"Střechy Alfamy",kind:"city",pal:["#cfe0ff","#d0583a","#1c3cc2"]},
+ {trip:"portugalsko",place:"Peniche",cap:"Rybáři za úsvitu",kind:"sea",pal:["#ffd0c2","#1c3cc2","#0a1f6b"]},
+ {trip:"gruzie",place:"Kazbegi",cap:"Kostel Gergeti pod Kazbekem",kind:"mount",pal:["#cde8ff","#3b5bdb","#0e8a85"]},
+ {trip:"gruzie",place:"Tbilisi",cap:"Balkony starého města",kind:"city",pal:["#ffe0cc","#7a3b2e","#0e8a85"]}
+];
+const CAL=[
+ {d:"2026-12-09",t:"Živý vstup · Chiva",s:"Město za hradbami, kde se večer zavírají brány",k:"ranní proud"},
+ {d:"2026-12-11",t:"Zvuková pohlednice · Chiva",s:"Kovář, mešita a vítr z pouště, 90 s",k:"mezi písněmi"},
+ {d:"2026-12-13",t:"Poslední vstup z cesty",s:"Co si z Hedvábné stezky odvážím",k:"odpoledne"},
+ {d:"2026-12-20",t:"Reportáž týdne · Samarkand",s:"Glazura, která se dědí, 25 min",k:"víkend"},
+ {d:"2027-03-08",t:"Island · úvodní vstup",s:"Termín volný pro partnerskou stanici",k:"k rezervaci"}
+];
+/* ====== konec obsahu ====== */
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const tripBy=id=>TRIPS.find(t=>t.id===id);
+const MON=["ledna","února","března","dubna","května","června","července","srpna","září","října","listopadu","prosince"];
+const DAYS=["neděle","pondělí","úterý","středa","čtvrtek","pátek","sobota"];
+const pd=s=>{const[a,b,c]=s.split("-").map(Number);return new Date(a,b-1,c)};
+
+/* aktuální poloha */
+const cur=TRIPS.find(t=>t.status==="now");
+if(cur){const now=cur.stops.find(s=>s.now),nx=cur.stops.find(s=>s.next);
+ $("#liveCity").textContent=now.n;$("#liveCountry").textContent=cur.title;$("#liveTrip").textContent=cur.theme;$("#liveDay").textContent=cur.day||"";$("#liveNext").textContent=nx?nx.n:"návrat domů";}
+
+/* zvuková vlna v hero */
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+let bars="";for(let x=0;x<1200;x+=10){const h=8+Math.abs(Math.sin(x/90))*34+rnd()*30;bars+=`<rect x="${x}" y="${360-h}" width="6" height="${h}" rx="3" fill="#fff" opacity="${(.35+rnd()*.5).toFixed(2)}"/>`}
+$("#bars").innerHTML=`<rect x="0" y="286" width="1200" height="74" fill="#122a91"/>`+bars;
+
+/* generované ilustrace místo fotek */
+function art(kind,pal,sd,id){let s=sd;const r=()=>(s=s*16807%2147483647)/2147483647;const[sky,main,acc]=pal;let g="";
+ const base=`<defs><linearGradient id="g${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="#fff"/></linearGradient></defs><rect width="400" height="300" fill="url(#g${id})"/><circle cx="${280+r()*80}" cy="${60+r()*40}" r="30" fill="#ff6a4f" opacity=".85"/>`;
+ g+=`<path d="M0 ${190+r()*20} Q100 ${150+r()*30} 200 ${185} T400 ${170+r()*20} V300 H0Z" fill="${main}" opacity=".35"/>`;
+ if(kind==="mount"||kind==="ice"){for(let i=0;i<3;i++){const x=40+i*130+r()*30,h=110+r()*70;g+=`<path d="M${x-110} 260 L${x} ${260-h} L${x+110} 260Z" fill="${main}" opacity="${.55+i*.15}"/><path d="M${x} ${260-h} L${x+26} ${260-h+34} L${x} ${260-h+26} L${x-22} ${260-h+30}Z" fill="#fff"/>`}}
+ if(kind==="dome"){g+=`<rect x="70" y="150" width="260" height="110" fill="${main}"/><path d="M150 152 Q200 50 250 152Z" fill="${acc}"/><rect x="60" y="100" width="18" height="160" fill="${main}"/><rect x="322" y="100" width="18" height="160" fill="${main}"/><rect x="176" y="190" width="48" height="70" rx="24" fill="#0a1f6b" opacity=".7"/>`;for(let i=0;i<9;i++)g+=`<rect x="${82+i*28}" y="164" width="16" height="16" fill="${acc}" opacity=".8"/>`}
+ if(kind==="city"){for(let i=0;i<9;i++){const w=34+r()*20,h=50+r()*90,x=i*46-6;g+=`<rect x="${x}" y="${260-h}" width="${w}" height="${h}" fill="${i%2?main:acc}" opacity="${.65+r()*.3}"/><path d="M${x-4} ${260-h} L${x+w/2} ${244-h} L${x+w+4} ${260-h}Z" fill="${main}"/>`;for(let k=0;k<3;k++)g+=`<rect x="${x+8}" y="${270-h+k*18}" width="8" height="10" fill="#fff" opacity=".7"/>`}}
+ if(kind==="sea"||kind==="ice"){g+=`<rect y="230" width="400" height="70" fill="${main}"/>`;for(let i=0;i<6;i++)g+=`<path d="M${i*70} ${248+r()*30} q18 -8 36 0" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/>`;if(kind==="sea")g+=`<path d="M150 232 L170 248 L240 248 L256 232Z" fill="${acc}"/><rect x="200" y="176" width="3" height="58" fill="${acc}"/><path d="M203 178 L240 226 L203 226Z" fill="#fff"/>`}
+ g+=`<rect y="260" width="400" height="40" fill="${main}" opacity=".9"/>`;
+ return`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true">${base}${g}</svg>`}
+
+/* cesty */
+const ST={now:["Právě probíhá","now"],plan:["Plánuji","plan"],done:["Proběhla",""]};
+$("#trips").innerHTML=TRIPS.map((t,i)=>`<article class="trip">${art(t.kind,["#dfe6ff",t.col,"#3cd0c6"],31+i*7,"t"+i)}<div class="b"><span class="st ${ST[t.status][1]}">${ST[t.status][0]}</span><h3>${esc(t.title)}</h3><span class="when">${esc(t.when)} · ${esc(t.theme)}</span><p>${esc(t.text)}</p><div class="word"><b>${esc(t.word[0])}</b> – ${esc(t.word[1])}</div><p class="note">${t.stops.map(s=>esc(s.n)).join(" → ")}</p><button class="btn" data-trip="${t.id}">Deník a fotky</button></div></article>`).join("");
+
+/* deník + galerie s filtrem */
+let dF="all",gF="all";
+const chips=(el,cur,fn)=>{el.innerHTML=[["all","Vše"],...TRIPS.filter(t=>t.status!=="plan").map(t=>[t.id,t.title])].map(([id,l])=>`<button data-f="${id}" aria-pressed="${id===cur}">${esc(l)}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(b)fn(b.dataset.f)}};
+const wave=n=>{let s=n*13+5,p="";for(let x=0;x<120;x+=4){s=s*16807%2147483647;const h=3+(s%18);p+=`<rect x="${x}" y="${12-h/2}" width="2" height="${h}" rx="1" fill="currentColor"/>`}return`<svg viewBox="0 0 120 24" aria-hidden="true">${p}</svg>`};
+function renderD(f){dF=f;chips($("#dfil"),f,renderD);
+ const list=DIARY.filter(d=>f==="all"||d.trip===f).sort((a,b)=>b.date.localeCompare(a.date));
+ $("#entries").innerHTML=list.length?list.map((d,i)=>{const dt=pd(d.date);return`<li class="entry"><div><time datetime="${d.date}">${dt.getDate()}. ${MON[dt.getMonth()]}</time><span class="pl">${esc(d.place)}, ${esc(tripBy(d.trip).title)} · ${dt.getFullYear()}</span></div><div><h3>${esc(d.title)}</h3><p>${esc(d.text)}</p><div class="snd">${wave(i+d.title.length)}Zvukový záznam: ${esc(d.snd)}</div></div></li>`}).join(""):`<li class="entry"><p>K této cestě zatím zápisky nejsou.</p></li>`}
+function renderG(f){gF=f;chips($("#gfil"),f,renderG);
+ const list=PHOTOS.map((p,i)=>({...p,i})).filter(p=>f==="all"||p.trip===f);
+ $("#gal").innerHTML=list.map(p=>`<button class="ph" data-i="${p.i}">${art(p.kind,p.pal,101+p.i*17,"p"+p.i)}<span class="c"><b>${esc(p.place)}</b>${esc(p.cap)}</span></button>`).join("");$("#gal").scrollLeft=0}
+renderD("all");renderG("all");
+$("#trips").onclick=e=>{const b=e.target.closest("[data-trip]");if(!b)return;const id=b.dataset.trip;if(!DIARY.some(d=>d.trip===id)){renderD("all")}else{renderD(id);renderG(id)}$("#denik").scrollIntoView()};
+
+/* lightbox a listování */
+const lb=$("#lb");
+$("#gal").onclick=e=>{const b=e.target.closest(".ph");if(!b)return;const p=PHOTOS[+b.dataset.i];$("#lbimg").innerHTML=art(p.kind,p.pal,101+(+b.dataset.i)*17,"L");$("#lbcap").textContent=p.place+" · "+p.cap;try{lb.showModal()}catch(_){lb.setAttribute("open","")}};
+$("#lbx").onclick=()=>{try{lb.close()}catch(_){lb.removeAttribute("open")}};
+lb.addEventListener("click",e=>{if(e.target===lb)$("#lbx").click()});
+const step=d=>{const g=$("#gal"),w=g.firstElementChild?g.firstElementChild.getBoundingClientRect().width+16:300;g.scrollBy({left:d*w,behavior:"smooth"})};
+$("#gp").onclick=()=>step(-1);$("#gn").onclick=()=>step(1);
+$("#gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight"){step(1);e.preventDefault()}if(e.key==="ArrowLeft"){step(-1);e.preventDefault()}});
+
+/* vysílání */
+$("#cal").innerHTML=CAL.map(c=>{const d=pd(c.d);return`<li><span class="d">${d.getDate()}. ${d.getMonth()+1}.<small>${DAYS[d.getDay()]}</small></span><div><b>${esc(c.t)}</b><span>${esc(c.s)}</span></div><span class="k">${esc(c.k)}</span></li>`}).join("");
+
+/* mapa: legenda + info panel */
+const info=(n,t,extra)=>{$("#info").innerHTML=`<b>${esc(n)}</b><p>${esc(t.title)} · ${esc(t.when)}${extra?". "+esc(extra):""}</p>`};
+$("#legend").innerHTML=TRIPS.map(t=>`<div class="leg"><h3><span class="sw" style="background:${t.col}"></span>${esc(t.title)}</h3><span class="note">${ST[t.status][0]} · ${esc(t.when)}</span><div class="stops">${t.stops.map(s=>`<button data-t="${t.id}" data-s="${esc(s.n)}">${esc(s.n)}</button>`).join("")}</div></div>`).join("");
+let map=null;const markers=[];
+TRIPS.forEach(t=>t.stops.forEach(s=>markers.push({name:s.n,coords:s.c,trip:t.id,style:{fill:s.now?"#df3f27":t.col,r:s.now?8:5,stroke:"#fff",strokeWidth:2}})));
+markers.push({name:HOME.name,coords:HOME.c,trip:null,style:{fill:"#111533",r:5,stroke:"#fff",strokeWidth:2}});
+const lines=[];TRIPS.forEach(t=>{lines.push({from:HOME.name,to:t.stops[0].n,style:{stroke:t.col}});for(let i=1;i<t.stops.length;i++)lines.push({from:t.stops[i-1].n,to:t.stops[i].n,style:{stroke:t.col}})});
+const pick=(tid,n)=>{const t=tripBy(tid),s=t.stops.find(x=>x.n===n);document.querySelectorAll(".stops button").forEach(b=>b.classList.toggle("on",b.dataset.s===n));info(n,t,s.now?"Tady jsem právě teď":s.next?"Další zastávka":"");};
+$("#legend").onclick=e=>{const b=e.target.closest("button");if(!b)return;pick(b.dataset.t,b.dataset.s);if(map){const s=tripBy(b.dataset.t).stops.find(x=>x.n===b.dataset.s);try{map.setFocus({coords:s.c,scale:4,animate:true})}catch(_){}}};
+try{
+ const cs=getComputedStyle(document.body),dark=matchMedia("(prefers-color-scheme: dark)").matches&&document.documentElement.dataset.theme!=="light"||document.documentElement.dataset.theme==="dark";
+ map=new jsVectorMap({selector:"#map",map:"world",backgroundColor:"transparent",zoomOnScroll:false,zoomButtons:true,
+  regionStyle:{initial:{fill:dark?"#1e2a6a":"#d9e1ff",stroke:dark?"#0a1130":"#ffffff",strokeWidth:.5,fillOpacity:1},hover:{fillOpacity:.85,cursor:"default"}},
+  regionsSelectable:false,markers,markerStyle:{initial:{stroke:"#fff",strokeWidth:2,r:5},hover:{cursor:"pointer",stroke:"#111533"}},
+  lines,lineStyle:{stroke:"#1c3cc2",strokeWidth:1.6,strokeDasharray:"5 4",animation:true},
+  focusOn:{regions:["UZ","GE","PT","IS","CZ","IR","MA","NO"],animate:false},
+  onMarkerClick(e,i){const m=markers[i];if(m&&m.trip)pick(m.trip,m.name)}});
+}catch(err){$("#map").innerHTML='<p style="padding:20px">Mapu se nepodařilo načíst. Zastávky najdete v seznamu vedle.</p>'}
+
+/* kopírování a formulář */
+const copy=(txt,el)=>{try{navigator.clipboard.writeText(txt).then(()=>{el.textContent="Zkopírováno"},()=>{el.textContent="Označte text a zkopírujte ručně"})}catch(_){el.textContent="Označte text a zkopírujte ručně"}};
+$("#copyBio").onclick=()=>copy($("#bio").value,$("#copyMsg"));
+$("#form").addEventListener("submit",e=>{e.preventDefault();const t=`Téma: ${$("#ft").value}\nOd: ${$("#fn").value} <${$("#fe").value}>\n\n${$("#fm").value}`;$("#outTxt").textContent=t;$("#out").classList.add("on")});
+$("#copyMsg2").onclick=e=>copy($("#outTxt").textContent,e.target);
+}
+</script>
+</body>
+</html>
